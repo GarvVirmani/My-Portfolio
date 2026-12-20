@@ -46,7 +46,7 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="Garv Virmani, home"><span aria-hidden="true">GV</span> Garv Virmani</a>
+          <a className="brand" href="#top" aria-label="Garv Virmani, home">Garv<span aria-hidden="true">.</span></a>
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -63,10 +63,9 @@ function App() {
           <div className="shell hero">
             <div className="hero-copy">
               <p className="role-label"><span aria-hidden="true" /> Software Development Engineer I at Magicpin</p>
-              <h1 id="hero-title">Garv Virmani</h1>
-              <p className="hero-specialty">Backend engineering <span>&amp; applied AI</span></p>
+              <h1 id="hero-title">Garv Virmani<span aria-hidden="true">.</span></h1>
               <p className="hero-summary">
-                I build software for delivery operations, merchant engagement, and customer support.
+                I build backend systems and applied AI for delivery operations, merchant engagement, and customer support.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={resumeUrl} download>

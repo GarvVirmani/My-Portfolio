@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#263451"/>
-  <text x="9" y="40" fill="#dce5ff" font-family="system-ui,sans-serif" font-size="27" font-weight="700">GV</text>
+  <rect width="64" height="64" rx="12" fill="#244637"/>
+  <text x="14" y="44" fill="#faf9f5" font-family="Georgia,serif" font-size="36">G</text>
+  <circle cx="47" cy="42" r="3" fill="#b9cbb5"/>
 </svg>
