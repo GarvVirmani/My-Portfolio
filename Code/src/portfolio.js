@@ -1,3 +1,6 @@
+import bookifiedPreview from './assets/bookified-preview.jpg'
+import inventoryPreview from './assets/home-inventory-preview.jpg'
+
 export const experience = [
   {
     company: 'Magicpin',
@@ -14,7 +17,8 @@ export const experience = [
     role: 'Software Development Engineer Intern',
     dates: 'May 2026 – Nov 2026',
     details: [
-      'Cut customer support LLM costs by 55% and lowered LLM spend by $60 per day. Doubled customer satisfaction and increased automatic ticket resolution by 10%.',
+      'Cut customer support LLM costs by 75% through conversation-history deduplication, caching read-only tool responses, and limiting repeated status checks. Lowered LLM spend by $60 per day.',
+      'Doubled customer satisfaction and increased automatic ticket resolution by 10%.',
       'Built Vera Merchant Knowledge with a 100% write rate and 98% read rate, and integrated a Hugging Face classifier to detect automated replies.',
       'Implemented Go backend changes for Tata Neu’s ONDC integration, including NeuCoins feature flags, checkout distance normalization, and refund calculations.',
     ],
@@ -39,6 +43,7 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'MongoDB', 'Vapi'],
     source: 'https://github.com/GarvVirmani/Bookified',
     demo: 'https://bookified-ai-three.vercel.app',
+    preview: { src: bookifiedPreview, alt: 'Bookified library with a PDF upload and voice chat workflow', width: 900, height: 597 },
   },
   {
     name: 'Fake News Predictor',
@@ -56,6 +61,7 @@ export const projects = [
     stack: ['React', 'Express', 'MongoDB', 'Redux Toolkit'],
     source: 'https://github.com/GarvVirmani/Home-Inventory',
     demo: 'https://home-inventory-9zqa.onrender.com',
+    preview: { src: inventoryPreview, alt: 'Home Inventory item table', width: 900, height: 597 },
   },
 ]
 

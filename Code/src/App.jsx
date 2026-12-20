@@ -1,4 +1,7 @@
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
+import {
+  ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, FileText,
+  Github, Linkedin, Mail, MapPin, Search,
+} from 'lucide-react'
 import portrait from './assets/garv-virmani.jpg'
 import { experience, projects, skills } from './portfolio'
 
@@ -17,13 +20,33 @@ function ExternalLink({ href, children, className, label }) {
   )
 }
 
+function ProjectPreview({ preview }) {
+  if (preview) {
+    return (
+      <div className="project-preview">
+        <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="project-preview classifier-preview" role="img" aria-label="The classifier analyzes a news article with TF-IDF and logistic regression, and Gemini uses search to generate an explanation.">
+      <div className="pipeline-input"><FileText size={17} aria-hidden="true" /> Article text</div>
+      <div className="pipeline-branches" aria-hidden="true">
+        <div><Braces size={16} /> TF-IDF classifier</div>
+        <div><Search size={16} /> Gemini + Search</div>
+      </div>
+    </div>
+  )
+}
+
 function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header" id="top">
+      <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="Garv Virmani, home">Garv<span>.</span></a>
+          <a className="brand" href="#top" aria-label="Garv Virmani, home"><span aria-hidden="true">GV</span> Garv Virmani</a>
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -36,31 +59,35 @@ function App() {
       </header>
 
       <main id="main">
-        <section className="shell hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="role-label"><span aria-hidden="true" /> Software Development Engineer I · Magicpin</p>
-            <h1 id="hero-title">Garv Virmani<span>.</span></h1>
-            <p className="hero-summary">
-              I build backend systems and applied AI for delivery operations, merchant engagement, and customer support.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href={resumeUrl} download>
-                Download resume <ArrowDownToLine size={17} aria-hidden="true" />
-              </a>
-              <a className="button button-outline" href="#experience">
-                View experience <ArrowDown size={16} aria-hidden="true" />
-              </a>
+        <section className="masthead" id="top" aria-labelledby="hero-title">
+          <div className="shell hero">
+            <div className="hero-copy">
+              <p className="role-label"><span aria-hidden="true" /> Software Development Engineer I at Magicpin</p>
+              <h1 id="hero-title">Garv Virmani</h1>
+              <p className="hero-specialty">Backend engineering <span>&amp; applied AI</span></p>
+              <p className="hero-summary">
+                I build software for delivery operations, merchant engagement, and customer support.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={resumeUrl} download>
+                  Download resume <ArrowDownToLine size={17} aria-hidden="true" />
+                </a>
+                <a className="button button-outline" href="#experience">
+                  View experience <ArrowDown size={16} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="hero-profiles">
+                <ExternalLink href={github}><Github size={16} aria-hidden="true" /> GitHub</ExternalLink>
+                <ExternalLink href={linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</ExternalLink>
+              </div>
             </div>
+            <figure className="portrait">
+              <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
+              <figcaption><MapPin size={14} aria-hidden="true" /> Delhi, India</figcaption>
+            </figure>
           </div>
-          <figure className="portrait">
-            <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
-            <figcaption>Delhi, India</figcaption>
-          </figure>
-        </section>
-
-        <section className="shell" aria-label="Results at Magicpin">
-          <dl className="results">
-            <div><dt>Lower customer support LLM costs</dt><dd>55%</dd></div>
+          <dl className="shell results" aria-label="Results at Magicpin">
+            <div><dt>Lower customer support LLM costs</dt><dd>75%</dd></div>
             <div><dt>Lower daily LLM spend</dt><dd>$60/day</dd></div>
             <div><dt>Customer satisfaction (CSAT)</dt><dd>2×</dd></div>
           </dl>
@@ -95,18 +122,21 @@ function App() {
               <ExternalLink className="text-link" href={github}>More on GitHub</ExternalLink>
             </div>
             <div className="project-grid">
-              {projects.map(({ name, type, summary, detail, stack, source, demo }) => (
+              {projects.map(({ name, type, summary, detail, stack, source, demo, preview }) => (
                 <article className="project" key={name}>
-                  <p className="project-type">{type}</p>
-                  <h3>{name}</h3>
-                  <p>{summary}</p>
-                  <p>{detail}</p>
-                  <ul className="project-stack" aria-label={name + ' technologies'}>
-                    {stack.map((technology) => <li key={technology}>{technology}</li>)}
-                  </ul>
-                  <div className="project-links">
-                    <ExternalLink className="text-link" href={source} label={name + ' on GitHub'}>GitHub</ExternalLink>
-                    {demo && <ExternalLink className="text-link" href={demo} label={name + ' live demo'}>Live demo</ExternalLink>}
+                  <ProjectPreview preview={preview} />
+                  <div className="project-content">
+                    <p className="project-type">{type}</p>
+                    <h3>{name}</h3>
+                    <p>{summary}</p>
+                    <p>{detail}</p>
+                    <ul className="project-stack" aria-label={name + ' technologies'}>
+                      {stack.map((technology) => <li key={technology}>{technology}</li>)}
+                    </ul>
+                    <div className="project-links">
+                      <ExternalLink className="text-link" href={source} label={name + ' on GitHub'}>GitHub</ExternalLink>
+                      {demo && <ExternalLink className="text-link" href={demo} label={name + ' live demo'}>Live demo</ExternalLink>}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -141,7 +171,7 @@ function App() {
           <div>
             <h2>Get in touch</h2>
             <a className="footer-email" href={'mailto:' + email}>
-              <Mail size={18} aria-hidden="true" /> {email}
+              <Mail size={18} aria-hidden="true" /> {email} <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
           <div className="footer-links" aria-label="Profiles">
