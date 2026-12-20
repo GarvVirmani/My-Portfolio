@@ -68,7 +68,7 @@ export const projects = [
 
 export const skills = [
   { group: 'Languages', items: 'Python, Go, TypeScript, JavaScript, Java, C++' },
-  { group: 'Backend & data', items: 'Node.js, Express, NestJS, REST APIs, MongoDB, MySQL, Redis' },
+  { group: 'Backend & data', items: 'Node.js, Express, NestJS, REST APIs, Low-Level Design (LLD), MongoDB, MySQL, Redis' },
   { group: 'AI & voice', items: 'GPT Realtime, Google Gemini, Hugging Face, Vapi, ElevenLabs, OCR, Exotel IVR' },
   { group: 'Frontend', items: 'React, Next.js, Tailwind CSS, Redux Toolkit' },
 ]
