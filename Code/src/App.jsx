@@ -1,29 +1,158 @@
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import Experience from './components/Experience';
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
+import portrait from './assets/garv-virmani.jpg'
+import { experience, projects, skills } from './portfolio'
+
+const resumeUrl = import.meta.env.BASE_URL + 'Garv_Virmani_Resume.pdf'
+const email = 'garvirmani77@gmail.com'
+const github = 'https://github.com/GarvVirmani'
+const linkedin = 'https://www.linkedin.com/in/garv-virmani'
+const leetcode = 'https://leetcode.com/u/Garv_Virmani/'
+
+function ExternalLink({ href, children, className, label }) {
+  return (
+    <a href={href} className={className} aria-label={label} target="_blank" rel="noreferrer">
+      {children}
+      <ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+  )
+}
 
 function App() {
   return (
-    <div className="bg-[#1e2328] text-white overflow-x-hidden relative min-h-screen">
-      <div className="fixed inset-0 bg-[#1e2328] -z-10"></div>
-      
-      <div className="relative z-10">
-        <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-        <Footer />
-      </div>
-    </div>
-  );
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header" id="top">
+        <div className="shell header-inner">
+          <a className="brand" href="#top" aria-label="Garv Virmani, home">Garv<span>.</span></a>
+          <nav className="site-nav" aria-label="Main navigation">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a className="button button-small button-outline header-resume" href={resumeUrl} download>
+            Resume <ArrowDownToLine size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="shell hero" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="role-label"><span aria-hidden="true" /> Software Development Engineer I · Magicpin</p>
+            <h1 id="hero-title">Garv Virmani<span>.</span></h1>
+            <p className="hero-summary">
+              I build backend systems and applied AI for delivery operations, merchant engagement, and customer support.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={resumeUrl} download>
+                Download resume <ArrowDownToLine size={17} aria-hidden="true" />
+              </a>
+              <a className="button button-outline" href="#experience">
+                View experience <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <figure className="portrait">
+            <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
+            <figcaption>Delhi, India</figcaption>
+          </figure>
+        </section>
+
+        <section className="shell" aria-label="Results at Magicpin">
+          <dl className="results">
+            <div><dt>Lower customer support LLM costs</dt><dd>55%</dd></div>
+            <div><dt>Lower daily LLM spend</dt><dd>$60/day</dd></div>
+            <div><dt>Customer satisfaction (CSAT)</dt><dd>2×</dd></div>
+          </dl>
+        </section>
+
+        <section className="shell content-section" id="experience" aria-labelledby="experience-title">
+          <div className="section-heading">
+            <h2 id="experience-title">Experience</h2>
+          </div>
+          <div className="experience-list">
+            {experience.map(({ company, role, dates, details }) => (
+              <article className="experience-row" key={company + role}>
+                <div className="experience-meta">
+                  <p className="company">{company}</p>
+                  <p className="dates">{dates}</p>
+                </div>
+                <div>
+                  <h3>{role}</h3>
+                  <ul className="detail-list">
+                    {details.map((detail) => <li key={detail}>{detail}</li>)}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="project-section" id="projects" aria-labelledby="projects-title">
+          <div className="shell content-section">
+            <div className="section-heading">
+              <h2 id="projects-title">Selected projects</h2>
+              <ExternalLink className="text-link" href={github}>More on GitHub</ExternalLink>
+            </div>
+            <div className="project-grid">
+              {projects.map(({ name, type, summary, detail, stack, source, demo }) => (
+                <article className="project" key={name}>
+                  <p className="project-type">{type}</p>
+                  <h3>{name}</h3>
+                  <p>{summary}</p>
+                  <p>{detail}</p>
+                  <ul className="project-stack" aria-label={name + ' technologies'}>
+                    {stack.map((technology) => <li key={technology}>{technology}</li>)}
+                  </ul>
+                  <div className="project-links">
+                    <ExternalLink className="text-link" href={source} label={name + ' on GitHub'}>GitHub</ExternalLink>
+                    {demo && <ExternalLink className="text-link" href={demo} label={name + ' live demo'}>Live demo</ExternalLink>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="shell content-section credentials">
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title">Technical skills</h2>
+            <dl className="skill-list">
+              {skills.map(({ group, items }) => (
+                <div key={group}><dt>{group}</dt><dd>{items}</dd></div>
+              ))}
+            </dl>
+          </section>
+          <section className="education" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <h3>Maharaja Surajmal Institute of Technology</h3>
+            <p>B.Tech. in Computer Science and Engineering</p>
+            <p className="dates">2022–2026 · CGPA 9.52</p>
+            <ul className="detail-list">
+              <li>1st in MSIT Code Combat and 2nd in LeetWars</li>
+              <li>Ranked 1,548th of 26,000+ in LeetCode Weekly Contest 443</li>
+            </ul>
+          </section>
+        </div>
+      </main>
+
+      <footer className="site-footer" id="contact">
+        <div className="shell footer-inner">
+          <div>
+            <h2>Get in touch</h2>
+            <a className="footer-email" href={'mailto:' + email}>
+              <Mail size={18} aria-hidden="true" /> {email}
+            </a>
+          </div>
+          <div className="footer-links" aria-label="Profiles">
+            <ExternalLink href={github}><Github size={17} aria-hidden="true" /> GitHub</ExternalLink>
+            <ExternalLink href={linkedin}><Linkedin size={17} aria-hidden="true" /> LinkedIn</ExternalLink>
+            <ExternalLink href={leetcode}>LeetCode</ExternalLink>
+          </div>
+        </div>
+      </footer>
+    </>
+  )
 }
 
-export default App;
+export default App
