@@ -24,7 +24,9 @@ function ProjectPreview({ preview }) {
   if (preview) {
     return (
       <div className="project-preview">
-        <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" />
+        <div className="preview-frame">
+          <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" />
+        </div>
       </div>
     )
   }
@@ -62,10 +64,10 @@ function App() {
         <section className="masthead" id="top" aria-labelledby="hero-title">
           <div className="shell hero">
             <div className="hero-copy">
-              <p className="role-label"><span aria-hidden="true" /> Software Development Engineer I at Magicpin</p>
-              <h1 id="hero-title">Garv Virmani<span aria-hidden="true">.</span></h1>
+              <p className="role-label">Backend engineering &amp; applied AI</p>
+              <h1 id="hero-title">Garv Virmani</h1>
               <p className="hero-summary">
-                I build backend systems and applied AI for delivery operations, merchant engagement, and customer support.
+                I build delivery systems, merchant voice workflows, and customer support automation at Magicpin.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={resumeUrl} download>
@@ -80,19 +82,55 @@ function App() {
                 <ExternalLink href={linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</ExternalLink>
               </div>
             </div>
-            <figure className="portrait">
-              <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
-              <figcaption><MapPin size={14} aria-hidden="true" /> Delhi, India</figcaption>
-            </figure>
+            <div className="impact-panel">
+              <div className="impact-profile">
+                <div className="portrait">
+                  <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
+                </div>
+                <div>
+                  <p className="impact-role">Software Development Engineer I</p>
+                  <p className="impact-location">Magicpin <span aria-hidden="true">·</span> <MapPin size={13} aria-hidden="true" /> Delhi, India</p>
+                </div>
+              </div>
+              <dl className="results" aria-label="Results at Magicpin">
+                <div className="result-main"><dt>Reduction in customer support LLM costs</dt><dd>75%</dd></div>
+                <div><dt>Lower daily LLM spend</dt><dd>$60/day</dd></div>
+                <div><dt>Customer satisfaction</dt><dd>2×</dd></div>
+              </dl>
+            </div>
           </div>
-          <dl className="shell results" aria-label="Results at Magicpin">
-            <div><dt>Lower customer support LLM costs</dt><dd>75%</dd></div>
-            <div><dt>Lower daily LLM spend</dt><dd>$60/day</dd></div>
-            <div><dt>Customer satisfaction (CSAT)</dt><dd>2×</dd></div>
-          </dl>
         </section>
 
-        <section className="shell content-section" id="experience" aria-labelledby="experience-title">
+        <section className="project-section" id="projects" aria-labelledby="projects-title">
+          <div className="shell content-section">
+            <div className="section-heading">
+              <h2 id="projects-title">Selected projects</h2>
+              <ExternalLink className="text-link" href={github}>More on GitHub</ExternalLink>
+            </div>
+            <div className="project-grid">
+              {projects.map(({ name, type, summary, detail, stack, source, demo, preview, featured }) => (
+                <article className={featured ? 'project project-featured' : 'project'} key={name}>
+                  <ProjectPreview preview={preview} />
+                  <div className="project-content">
+                    <p className="project-type">{type}</p>
+                    <h3>{name}</h3>
+                    <p>{summary}</p>
+                    <p>{detail}</p>
+                    <ul className="project-stack" aria-label={name + ' technologies'}>
+                      {stack.map((technology) => <li key={technology}>{technology}</li>)}
+                    </ul>
+                    <div className="project-links">
+                      <ExternalLink className="text-link" href={source} label={name + ' on GitHub'}>GitHub</ExternalLink>
+                      {demo && <ExternalLink className="text-link" href={demo} label={name + ' live demo'}>Live demo</ExternalLink>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="shell content-section experience-section" id="experience" aria-labelledby="experience-title">
           <div className="section-heading">
             <h2 id="experience-title">Experience</h2>
           </div>
@@ -111,35 +149,6 @@ function App() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="project-section" id="projects" aria-labelledby="projects-title">
-          <div className="shell content-section">
-            <div className="section-heading">
-              <h2 id="projects-title">Selected projects</h2>
-              <ExternalLink className="text-link" href={github}>More on GitHub</ExternalLink>
-            </div>
-            <div className="project-grid">
-              {projects.map(({ name, type, summary, detail, stack, source, demo, preview }) => (
-                <article className="project" key={name}>
-                  <ProjectPreview preview={preview} />
-                  <div className="project-content">
-                    <p className="project-type">{type}</p>
-                    <h3>{name}</h3>
-                    <p>{summary}</p>
-                    <p>{detail}</p>
-                    <ul className="project-stack" aria-label={name + ' technologies'}>
-                      {stack.map((technology) => <li key={technology}>{technology}</li>)}
-                    </ul>
-                    <div className="project-links">
-                      <ExternalLink className="text-link" href={source} label={name + ' on GitHub'}>GitHub</ExternalLink>
-                      {demo && <ExternalLink className="text-link" href={demo} label={name + ' live demo'}>Live demo</ExternalLink>}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

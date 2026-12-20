@@ -43,6 +43,7 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'MongoDB', 'Vapi'],
     source: 'https://github.com/GarvVirmani/Bookified',
     demo: 'https://bookified-ai-three.vercel.app',
+    featured: true,
     preview: { src: bookifiedPreview, alt: 'Bookified library with a PDF upload and voice chat workflow', width: 900, height: 597 },
   },
   {
