@@ -82,22 +82,15 @@ function App() {
                 <ExternalLink href={linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</ExternalLink>
               </div>
             </div>
-            <div className="impact-panel">
-              <div className="impact-profile">
-                <div className="portrait">
-                  <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
-                </div>
-                <div>
-                  <p className="impact-role">Software Development Engineer I</p>
-                  <p className="impact-location">Magicpin <span aria-hidden="true">·</span> <MapPin size={13} aria-hidden="true" /> Delhi, India</p>
-                </div>
+            <figure className="profile-card">
+              <div className="portrait">
+                <img src={portrait} width="360" height="360" alt="Garv Virmani" fetchPriority="high" />
               </div>
-              <dl className="results" aria-label="Results at Magicpin">
-                <div className="result-main"><dt>Reduction in customer support LLM costs</dt><dd>75%</dd></div>
-                <div><dt>Lower daily LLM spend</dt><dd>$60/day</dd></div>
-                <div><dt>Customer satisfaction</dt><dd>2×</dd></div>
-              </dl>
-            </div>
+              <figcaption>
+                <p className="profile-role">Software Development Engineer I</p>
+                <p className="profile-location">Magicpin <span aria-hidden="true">·</span> <MapPin size={13} aria-hidden="true" /> Delhi, India</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
